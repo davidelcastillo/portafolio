@@ -1,0 +1,224 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/global.css';
+import portrait from '../assets/retrato.jpg';
+import polkalinas from '../assets/polkalinas.png';
+import tickets from '../assets/tickets.png';
+import veylo from '../assets/veylo.jpg';
+import ternaMesa from '../assets/terna-mesa.jpg';
+import ternaMarcador from '../assets/terna-marcador.jpg';
+import { email, links, flows, stats, projects, experience, technologies, recognitions } from '../data/content';
+
+const title = 'David Del Castillo | Desarrollador Full Stack e IA en Salta';
+const description =
+  'Desarrollador full stack de Salta, Argentina. Sistemas de gestión con Next.js y agentes de IA que automatizan tareas operativas.';
+const headline = ['Desarrollo', 'sistemas', 'que', 'le', 'sacan', 'trabajo', 'manual', 'a', 'los', 'negocios.'];
+const shots: Record<string, ImageMetadata[]> = {
+  "Polkalina's": [polkalinas],
+  Veylo: [veylo],
+  'Tickets Sanatorio San Roque': [tickets],
+  Terna: [ternaMesa, ternaMarcador],
+};
+const tech = technologies.flatMap((t) => t.items);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <script is:inline>
+      document.documentElement.dataset.js = '';
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    </script>
+      </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">Saltar al contenido</a>
+
+    <header class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b border-line py-4 text-sm">
+      <p><strong class="block">Salta, Argentina</strong><span class="text-muted">David Del Castillo</span></p>
+      <p class="max-md:hidden"><strong class="block">Construyendo</strong><span class="text-muted">Veylo, en Arzium, y Terna, mi tesis</span></p>
+      <p class="max-md:hidden"><strong class="block">Desarrollador Full Stack</strong><span class="text-muted">IA y automatización</span></p>
+      <div class="flex gap-2">
+        <button id="theme" type="button" hidden class="cursor-pointer rounded-full border border-muted px-4 py-2 hover:border-accent">Modo claro</button>
+        <a class="rounded-full bg-accent px-4 py-2 font-semibold text-on-accent" href="#contacto">Escribime</a>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <section id="inicio" class="relative grid min-h-[calc(100svh-90px)] place-items-center overflow-hidden px-5 py-20 text-center">
+        <canvas id="bg" aria-hidden="true" class="absolute inset-0 h-full w-full"></canvas>
+        <div class="pointer-events-none relative [text-shadow:0_0_14px_var(--color-bg),0_0_28px_var(--color-bg)]">
+          <h1 class="font-light leading-tight" style="font-size: clamp(2.2rem, 6.5vw, 4.5rem)">
+            <span data-intro class="block">Hola, soy <strong class="font-black text-accent">David</strong>.</span>
+            <span data-intro class="block">Soy desarrollador full stack.</span>
+          </h1>
+          <p data-intro class="mt-8"><a class="btn pointer-events-auto bg-bg hover:bg-accent hover:text-on-accent" href="#que-hago">Ver mi trabajo <span aria-hidden="true">↓</span></a></p>
+        </div>
+        <p class="absolute inset-x-0 bottom-24 flex flex-wrap justify-center gap-x-4 px-5 text-sm text-muted">
+          <span>Powerlifting, Marvel y videojuegos: lo que me mueve fuera del código.</span>
+          <button id="still" type="button" hidden class="link cursor-pointer">Pausar fondo</button>
+        </p>
+      </section>
+
+      <section id="que-hago" class="wrap pt-20 pb-14">
+        <h2 class="!mb-0 flex flex-wrap gap-x-[0.24em] font-black leading-[1.02]" style="font-size: clamp(2.6rem, 8.2vw, 6rem); letter-spacing: -0.04em">
+          {headline.map((word) => (
+            <Fragment>
+              <span class="-mx-[0.05em] -mb-[0.22em] overflow-hidden px-[0.05em] pb-[0.22em]">
+                <span data-word class="inline-block">{word === 'manual' ? <em>{word}</em> : word}</span>
+              </span>{' '}
+            </Fragment>
+          ))}
+        </h2>
+
+        <div class="mt-10 grid items-start gap-10 md:grid-cols-2">
+          <div>
+            <p class="max-w-[52ch] text-muted">
+              Soy David Del Castillo, desarrollador full stack de Salta, Argentina. Construyo sistemas de
+              gestión y agentes de IA, desde el relevamiento hasta la puesta en marcha.
+            </p>
+            <p class="mt-8 flex flex-wrap gap-3">
+              <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+              <a class="btn" href="#contacto">Contactarme</a>
+            </p>
+          </div>
+          <figure class="rounded-2xl border border-line bg-surface p-5">
+            <figcaption class="mb-3 text-sm text-muted">Los flujos que automaticé en Polkalina's</figcaption>
+            <pre id="snippet" class="min-h-[11.5em] overflow-x-auto font-mono text-sm leading-relaxed whitespace-pre-wrap"><span class="text-accent">const</span> agentes = [
+{flows.map((f) => <Fragment>  <span class="text-muted">{`'${f}'`}</span>,{'\n'}</Fragment>)}];
+<span class="text-accent">await</span> automatizar(agentes);<span class="caret" aria-hidden="true"></span></pre>
+          </figure>
+        </div>
+      </section>
+
+      <div id="tech-strip" class="border-y border-line py-5">
+        <div class="marquee-box overflow-hidden" aria-hidden="true">
+          <ul class="marquee text-3xl font-black whitespace-nowrap">
+            {[...tech, ...tech].map((t, i) => <li class:list={[i % 2 && 'text-accent', i >= tech.length && 'motion-reduce:hidden']}>{t}</li>)}
+          </ul>
+        </div>
+        <p class="wrap mt-2 text-right"><button id="pause" type="button" hidden class="link cursor-pointer text-sm">Pausar cinta</button></p>
+      </div>
+
+      <section data-reveal aria-label="Números" class="wrap grid gap-x-10 py-20 sm:grid-cols-2">
+        {stats.map(({ value, label }) => (
+          <p class="flex items-baseline gap-5 border-b border-line py-5">
+            <strong class="min-w-[3ch] text-5xl font-black text-accent tabular-nums">{value}</strong>
+            <span class="text-muted">{label}</span>
+          </p>
+        ))}
+      </section>
+
+      <section id="proyectos" class="wrap pt-10">
+        <h2>Problemas <em>reales</em></h2>
+        <div>
+          {projects.map((p, i) => (
+            <article class="spot mb-10 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent md:p-10 [@media(min-width:768px)_and_(min-height:820px)]:sticky" style={`top: ${24 + i * 18}px`}>
+              <div class="grid items-start gap-8 md:grid-cols-[1fr_1.1fr]">
+                <div>
+                  <h3 class="text-4xl leading-tight font-black">{p.name}</h3>
+                  <p class="mt-1 text-sm text-accent">{p.status}</p>
+                  <p class="mt-4 text-muted">{p.summary}</p>
+                  <p class="mt-4 font-mono text-sm text-muted">{p.stack}</p>
+                  {p.link && <p class="mt-5"><a class="link" href={p.link} target="_blank" rel="noopener">Ver la tienda publicada</a></p>}
+                </div>
+                <div>
+                  <div class:list={['grid gap-3', shots[p.name].length > 1 && 'sm:grid-cols-2']}>
+                    {shots[p.name].map((shot, n) => (
+                      <Image src={shot} alt={`Captura ${n + 1} del sistema: ${p.name}`} widths={[480, 800, 1200]} sizes="(min-width: 768px) 560px, 100vw" format="webp" class="aspect-video w-full rounded-xl border border-line object-cover object-left-top" />
+                    ))}
+                  </div>
+                  <dl class="mt-6 grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <dt class="text-sm text-muted">El problema</dt>
+                      <dd>{p.problem}</dd>
+                    </div>
+                    <div>
+                      <dt class="text-sm text-muted">El resultado</dt>
+                      <dd class="font-bold">{p.result}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="sobre" class="wrap grid items-start gap-12 pt-28 md:grid-cols-[1fr_1.3fr]">
+        <div data-reveal class="group overflow-hidden rounded-2xl">
+          <Image src={portrait} alt="Retrato de David Del Castillo con camisa blanca" widths={[360, 560, 880]} sizes="(min-width: 768px) 480px, 100vw" format="webp" class="h-auto w-full transition-transform duration-700 group-hover:scale-[1.04]" />
+        </div>
+        <div data-reveal>
+          <h2>Primero <em>escucho</em></h2>
+          <p>Terminé de cursar Ingeniería Informática en la UCASAL y me quedan por rendir una materia y la tesis. Soy uno de los 5 estudiantes de UCASAL que recibieron la Beca POSCO 2026.</p>
+          <p class="mt-4 text-muted">Me interesa entender el problema antes de escribir código: hablo con quienes hacen el trabajo, identifico qué conviene automatizar y desarrollo en incrementos. Fuera del código compito en powerlifting, y de ahí salió Terna, mi tesis.</p>
+          <p class="mt-4 text-muted">Desde noviembre de 2026 formo parte de <a class="link" href="https://arzium.com.ar/" target="_blank" rel="noopener">Arzium</a>; por ahora participo en el desarrollo de Veylo.</p>
+          <p class="mt-4 text-muted">Busco trabajar como ingeniero en equipos de desarrollo grandes y profundizar en desarrollo de software e IA aplicada.</p>
+        </div>
+      </section>
+
+      <section id="experiencia" class="wrap pt-28">
+        <h2>Dónde <em>trabajé</em></h2>
+        <ol class="border-t border-line">
+          {experience.map((e) => (
+            <li data-reveal class="spot grid gap-1 border-b border-line py-6 md:grid-cols-[1fr_1.6fr_1fr]">
+              <span class="text-muted tabular-nums">{e.when}</span>
+              <strong>{e.role}</strong>
+              <span class="text-muted md:text-right">{e.link ? <a class="link" href={e.link} target="_blank" rel="noopener">{e.place}</a> : e.place}</span>
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-20 grid gap-14 md:grid-cols-2">
+          <div data-reveal>
+            <h3 class="mb-5 text-2xl font-black">Tecnologías</h3>
+            {technologies.map((t, i) => (
+              <details class="border-b border-line" open={i === 0}>
+                <summary class="cursor-pointer py-3 font-semibold hover:text-accent">{t.group}</summary>
+                <ul class="flex flex-wrap gap-2 pb-4">
+                  {t.items.map((x) => <li class="rounded-full border border-line px-3 py-1 text-sm transition-colors hover:border-accent hover:bg-accent hover:text-on-accent">{x}</li>)}
+                </ul>
+              </details>
+            ))}
+          </div>
+          <div data-reveal>
+            <h3 class="mb-5 text-2xl font-black">Reconocimientos</h3>
+            <ul>{recognitions.map((r) => <li class="border-b border-line py-3 text-muted">{r}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" data-reveal class="wrap py-32 text-center">
+        <h2 class="mx-auto max-w-[18ch]">¿Tenés un proceso que todavía se hace <em>a mano</em>?</h2>
+        <p>Contame cómo funciona hoy y vemos cómo automatizarlo.</p>
+        <p class="mt-8 flex flex-wrap justify-center gap-3">
+          <a class="btn btn-primary" href={`mailto:${email}`}>Escribime</a>
+        </p>
+        <p class="mt-8 flex justify-center gap-6">
+          <a class="link" href={links.github} target="_blank" rel="noopener">GitHub</a>
+          <a class="link" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </section>
+    </main>
+
+    <nav aria-label="Principal" class="dock fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100%-16px)] -translate-x-1/2 gap-0.5 overflow-x-auto rounded-full border border-line bg-surface p-1.5 shadow-[0_10px_30px_#0005]">
+      <a href="#inicio">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#experiencia" class="max-sm:hidden">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

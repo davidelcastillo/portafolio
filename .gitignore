@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.atl/
+*.pdf
+/Retrato profesional en camisa blanca.png
+.impeccable/
+/capturas/
+
+# Local notes, not published
+/PORTFOLIO_*.md
+/PRODUCT.md
+/odd/
+/design/
